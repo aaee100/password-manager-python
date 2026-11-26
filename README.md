@@ -1,18 +1,18 @@
 # 🔐 Password Manager (Python + Tkinter)
 
 ![Python](https://img.shields.io/badge/Python-3.7-blue)
-![Tkinter](https://img.shields.io/badge/GUI-Tkinter-green)
-![Standard Library](https://img.shields.io/badge/Dependencies-None-orange)
+![GUI](https://img.shields.io/badge/GUI-Tkinter-green)
+![Dependencies](https://img.shields.io/badge/Dependencies-None-orange)
 
 ## About the Project
 
-Password Manager is a small desktop application built with **Python** and **Tkinter** for storing and managing website login information locally.
+Password Manager is a small desktop application built with **Python** and **Tkinter** for managing website login information locally.
 
-The application allows users to add website usernames and passwords, view saved entries, copy passwords to the clipboard, and delete saved entries.
+Users can add website usernames and passwords, view saved entries, copy selected passwords to the clipboard, and delete individual records.
 
-All data is stored locally in a CSV file, allowing the application to work completely offline.
+All records are stored locally in a CSV file. The application works offline and uses only Python's standard library.
 
-> **Note:** This project uses simple reversible password obfuscation for educational purposes. It is **not intended for storing real or sensitive passwords** and should not be considered a secure password manager.
+> **Security warning:** This project uses simple reversible password obfuscation, not real encryption. It is an educational programming project and must not be used to store real or sensitive passwords.
 
 ## Screenshots
 
@@ -22,34 +22,41 @@ All data is stored locally in a CSV file, allowing the application to work compl
 
 ## Features
 
-* Add website login information.
-* Store usernames and passwords locally.
-* View saved password entries.
-* Copy passwords to the clipboard.
-* Delete saved entries.
-* Store data in CSV format.
-* Simple desktop interface using Tkinter.
-* Works completely offline.
-* Automatically creates the local `data/` directory.
+- Add website, username, and password entries.
+- Store records locally in CSV format.
+- View saved entries in a separate window.
+- Copy selected passwords to the clipboard.
+- Delete individual entries.
+- Assign a unique ID to every record.
+- Delete duplicate records independently.
+- Automatically upgrade older CSV files without an ID column.
+- Mask password input while typing.
+- Validate required fields.
+- Automatically create the local `data/` directory.
+- Work completely offline.
 
 ## Technologies Used
 
-* Python 3.7
-* Tkinter
-* CSV
-* pathlib
+- Python 3
+- Tkinter and ttk
+- CSV
+- pathlib
 
 ## Requirements
 
-* Python **3.7**
+- Python 3.7 or newer
+- Tkinter (normally included with Python)
+- No external Python packages required
 
-No external packages are required.
+The project was tested with Python 3.7.3 and Python 3.14.10.
 
 ## Project Structure
 
 ```text
 password-manager-python/
 ├── password_manager.py
+├── data/
+│   └── passwords.csv
 ├── screenshots/
 │   └── main-window.png
 ├── requirements.txt
@@ -57,10 +64,10 @@ password-manager-python/
 └── README.md
 ```
 
-## Installation
+## Installation and Usage
 
-1. Clone this repository.
-2. Open a terminal in the project folder.
+1. Clone or download this repository.
+2. Open a terminal in the project directory.
 3. Run the application:
 
 ```bash
@@ -70,61 +77,65 @@ python password_manager.py
 4. Enter a website, username, and password.
 5. Click **Add Password** to save the entry.
 6. Click **Show Passwords** to view saved entries.
-
-## Sample Data
-
-The application can be tested using dummy login information such as:
-
-```text
-Website: example.com
-Username: testuser01@example.com
-Password: TestPass123!
-```
-
-Use only fake credentials when testing or taking screenshots for the GitHub repository.
+7. Select a record to copy its password or delete it.
 
 ## Data Storage
 
-Password entries are stored locally in `data/passwords.csv`.
+The application stores records in:
+
+```text
+data/passwords.csv
+```
 
 Each record contains:
-- **ID** – a unique identifier for the entry.
-- **Website** – the associated website.
-- **Username** – the account username.
-- **Password** – the obfuscated password.
 
-The application uses unique IDs to identify individual records, allowing users to delete one entry without accidentally deleting identical duplicates.
+| Column | Description |
+|---|---|
+| ID | Unique identifier for the record |
+| Website | Associated website |
+| Username | Account username |
+| Password | Reversibly obfuscated password |
 
-Existing CSV files using the previous format are automatically upgraded when the application starts.
+The application automatically creates the `data/` directory and CSV file if they do not exist.
 
-**Note:** Passwords are stored using simple character shifting for demonstration purposes. This is not secure encryption. Do not use real passwords with this application.
-## How It Works
+### Unique IDs and CSV Migration
 
-The application:
+Each record receives a unique ID when it is saved. The application uses this ID when deleting an entry, so identical records can be deleted independently.
 
-1. Accepts a website, username, and password.
-2. Applies simple reversible obfuscation to the password.
-3. Saves the information to a local CSV file.
-4. Loads saved entries when requested.
-5. Decodes passwords for display or clipboard copying.
-6. Allows individual entries to be deleted.
+If an existing CSV file uses the older format without an ID column, the application automatically upgrades it by assigning IDs to the existing records.
 
 ## Security Note
 
-This project is designed as a **Python/Tkinter learning project** rather than a production security application.
+The password transformation in this project shifts each character's Unicode code point forward by three. The reverse operation restores the original text.
 
-The password transformation used by the application is reversible and does not provide real cryptographic protection. For a production password manager, passwords should be protected using established cryptographic techniques, secure key management, and appropriate authentication.
+This is **obfuscation, not encryption**. It provides no meaningful protection against someone who can inspect the program or its CSV file.
 
-**Do not store real passwords in this project.**
+Do not enter real account passwords. Use fictional credentials for testing and screenshots, and do not publish the generated CSV file.
+
+## Development Notes
+
+This project was developed in stages:
+
+1. Created the Tkinter interface.
+2. Added local CSV storage.
+3. Implemented reversible password obfuscation.
+4. Added a separate window for viewing saved records.
+5. Added clipboard copying and record deletion.
+6. Moved storage from Downloads to the project's `data/` directory.
+7. Replaced the external clipboard package with Tkinter's built-in clipboard functions.
+8. Introduced unique record IDs to fix duplicate-deletion problems.
+9. Added automatic migration for older CSV files.
 
 ## Future Improvements
 
-* Replace the simple obfuscation with proper encryption.
-* Add a master password.
-* Add password generation.
-* Add a password visibility toggle.
-* Add search and filtering.
-* Add categories for saved accounts.
-* Add stronger validation for usernames and passwords.
-* Add encrypted database storage.
-* Add automatic clipboard clearing after copying.
+- Replace obfuscation with properly designed encryption.
+- Add a master-password system.
+- Add search and filtering.
+- Add a password generator.
+- Add a password visibility toggle.
+- Add optional clipboard clearing.
+- Improve error handling.
+
+## License
+
+Add a license file if you intend to distribute this project under a specific open-source license.
